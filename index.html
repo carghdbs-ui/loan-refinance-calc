@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 갈아타기 계산기 (2026) — 이자 절감·중도상환수수료 손익분기</title>
+<meta name="description" content="대출 잔액·금리·남은 기간만 넣으면 갈아타서 아끼는 이자, 중도상환수수료와 부대비용을 뺀 순이익, 손익분기 개월 수를 바로 계산합니다. 원리금균등·원금균등·만기일시 지원, 무료·설치 없음.">
+<meta name="keywords" content="대출 갈아타기 계산기, 대환대출 계산기, 중도상환수수료 계산, 이자 절감 계산기, 원리금균등, 원금균등, 만기일시, 2026">
+<meta name="author" content="차호윤">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="canonical" href="https://carghdbs-ui.github.io/loan-refinance-calc/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="대출 갈아타기 계산기">
+<meta property="og:title" content="대출 갈아타기 계산기 (2026) — 이자 절감·손익분기">
+<meta property="og:description" content="잔액·금리·남은 기간만 넣으면 갈아타서 아끼는 이자와 중도상환수수료까지 뺀 순이익, 손익분기 개월 수를 바로 보여 드립니다.">
+<meta property="og:url" content="https://carghdbs-ui.github.io/loan-refinance-calc/">
+<meta property="og:image" content="https://carghdbs-ui.github.io/loan-refinance-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 갈아타기 계산기 (2026) — 이자 절감·손익분기">
+<meta name="twitter:description" content="갈아타서 아끼는 이자, 중도상환수수료·부대비용을 뺀 순이익, 손익분기 개월 수를 바로 계산합니다.">
+<meta name="twitter:image" content="https://carghdbs-ui.github.io/loan-refinance-calc/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 갈아타기 계산기 (2026)",
+  "url": "https://carghdbs-ui.github.io/loan-refinance-calc/",
+  "description": "대출 잔액·금리·남은 기간으로 갈아타기의 이자 절감액, 중도상환수수료·부대비용, 손익분기 개월 수를 계산하는 무료 웹 계산기.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "author": { "@type": "Person", "name": "차호윤" }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">대출 갈아타기<span> 계산기</span></a>
+    <nav aria-label="바로가기">
+      <a href="#calc">계산하기</a>
+      <a href="#guide">계산 방법</a>
+      <a href="#related">함께 볼 자료</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">무료 계산기 · 2026 기준 · 설치 없이 브라우저에서</p>
+      <h1>내 대출, 갈아타면<br><em>얼마를 아낄까</em></h1>
+      <p class="lead">지금 대출의 잔액·금리·남은 기간과 갈아탈 금리만 넣어 보세요. 매달 상환액이 어떻게 바뀌고, 중도상환수수료와 부대비용까지 빼고도 남는지, 몇 개월 만에 본전을 뽑는지 바로 계산해 드립니다.</p>
+      <ul class="hero-meta">
+        <li>원리금균등 · 원금균등 · 만기일시</li>
+        <li>중도상환수수료 · 인지세 등 부대비용 반영</li>
+        <li>입력값은 서버로 전송되지 않습니다</li>
+      </ul>
+    </section>
+
+    <section class="section" id="calc" aria-labelledby="calc-title">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 id="calc-title">숫자 넣기</h2>
+      </div>
+      <p class="section-sub">값을 고치면 결과가 바로 바뀝니다. 처음 열면 흔한 조건을 예시로 채워 두었습니다.</p>
+
+      <form id="calcForm" novalidate autocomplete="off">
+        <div class="form-grid">
+          <!-- 현재 대출 -->
+          <div class="field-card old">
+            <h3>지금 대출 <span class="tag old">BEFORE</span></h3>
+
+            <div class="field">
+              <label for="balance">대출 잔액</label>
+              <div class="input-row">
+                <input id="balance" name="balance" type="text" inputmode="numeric" value="30000" aria-describedby="balance-hint balance-won">
+                <span class="unit">만원</span>
+              </div>
+              <p class="hint" id="balance-hint">예: 3억 원 = 30000 · 5천만 원 = 5000</p>
+              <p class="calc-line" id="balance-won" aria-live="polite"></p>
+              <p class="error-msg" id="err-balance" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="oldRate">연 금리</label>
+              <div class="input-row">
+                <input id="oldRate" name="oldRate" type="text" inputmode="decimal" value="4.5" aria-describedby="err-oldRate">
+                <span class="unit">%</span>
+              </div>
+              <p class="error-msg" id="err-oldRate" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="months">남은 기간</label>
+              <div class="input-row">
+                <input id="months" name="months" type="text" inputmode="numeric" value="360" aria-describedby="months-hint err-months">
+                <span class="unit">개월</span>
+              </div>
+              <div class="chips" role="group" aria-label="남은 기간 빠른 선택">
+                <button type="button" class="chip" data-months="12">1년</button>
+                <button type="button" class="chip" data-months="24">2년</button>
+                <button type="button" class="chip" data-months="36">3년</button>
+                <button type="button" class="chip" data-months="60">5년</button>
+                <button type="button" class="chip" data-months="120">10년</button>
+                <button type="button" class="chip" data-months="240">20년</button>
+                <button type="button" class="chip" data-months="360">30년</button>
+              </div>
+              <p class="hint" id="months-hint">개월 단위로 입력하세요. 3년 = 36개월</p>
+              <p class="error-msg" id="err-months" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="method">상환 방식</label>
+              <div class="input-row select-wrap">
+                <select id="method" name="method">
+                  <option value="annuity" selected>원리금균등 — 매달 같은 금액</option>
+                  <option value="equalPrincipal">원금균등 — 원금은 같게, 상환액은 점점 감소</option>
+                  <option value="bullet">만기일시 — 이자만 내다 만기에 원금 전액</option>
+                </select>
+              </div>
+              <p class="hint" id="method-hint">갈아탈 대출도 같은 기간·같은 상환 방식으로 비교합니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="feeRate">중도상환수수료율</label>
+              <div class="input-row">
+                <input id="feeRate" name="feeRate" type="text" inputmode="decimal" value="0.7" aria-describedby="fee-hint fee-won err-feeRate">
+                <span class="unit">%</span>
+              </div>
+              <p class="hint" id="fee-hint">없으면 0. 실제로는 약정에 따라 잔여 기간에 비례해 줄어드는 경우가 많습니다.</p>
+              <p class="calc-line" id="fee-won" aria-live="polite"></p>
+              <p class="error-msg" id="err-feeRate" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- 갈아탈 대출 -->
+          <div class="field-card new">
+            <h3>갈아탈 대출 <span class="tag new">AFTER</span></h3>
+
+            <div class="field">
+              <label for="newRate">새 연 금리</label>
+              <div class="input-row">
+                <input id="newRate" name="newRate" type="text" inputmode="decimal" value="3.5" aria-describedby="newRate-hint err-newRate">
+                <span class="unit">%</span>
+              </div>
+              <p class="hint" id="newRate-hint">갈아탈 상품의 최종 금리(우대금리 반영 후)를 넣으세요.</p>
+              <p class="error-msg" id="err-newRate" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="extraCost">부대비용</label>
+              <div class="input-row">
+                <input id="extraCost" name="extraCost" type="text" inputmode="numeric" value="50" aria-describedby="extra-hint extra-won err-extraCost">
+                <span class="unit">만원</span>
+              </div>
+              <p class="hint" id="extra-hint">인지세·설정비·감정평가비·말소비 등 한 번 드는 비용. 보통 30~100만 원 안팎입니다.</p>
+              <p class="calc-line" id="extra-won" aria-live="polite"></p>
+              <p class="error-msg" id="err-extraCost" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label>비교 기준</label>
+              <p class="hint" style="margin-top:0">잔액·남은 기간·상환 방식은 지금 대출과 같다고 보고, <b>금리와 일회성 비용만</b> 바뀐 것으로 계산합니다. 금리 변동, 추가 입출금, 기간 변경은 반영하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="link-btn" id="resetBtn">예시 값으로 되돌리기</button>
+        </div>
+      </form>
+
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 id="guide-title">계산 방법과 가정</h2>
+      </div>
+      <p class="section-sub">결과를 믿고 쓰기 전에 어떤 식으로 계산했는지 확인해 두세요.</p>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3>월 상환액</h3>
+          <p>월 이자율 r = 연 금리 ÷ 12.<br>
+          <b>원리금균등</b>은 매달 같은 금액을 냅니다. <span class="formula">A = P × r ÷ (1 − (1+r)<sup>−n</sup>)</span><br>
+          <b>원금균등</b>은 매달 원금 P ÷ n 에 남은 원금 × r 이자를 더해 냅니다.<br>
+          <b>만기일시</b>는 매달 이자(잔액 × r)만 내다가 마지막 달에 원금 전액을 갚습니다.</p>
+        </div>
+        <div class="guide-item">
+          <h3>총 이자 절감액</h3>
+          <p>지금 대출의 남은 기간 총 이자에서 갈아탈 대출의 총 이자를 뺀 금액입니다. 잔액·기간·상환 방식이 같으므로 두 대출의 원금 합계도 같고, 차이는 이자에서만 납니다.</p>
+        </div>
+        <div class="guide-item">
+          <h3>갈아타기 비용</h3>
+          <p>중도상환수수료(대출 잔액 × 수수료율) + 부대비용(인지세·설정비·감정평가비·말소비 등)입니다. 중도상환수수료는 실제로는 대출일로부터 3년 안에 갚을 때 잔여 기간에 비례해 깎이는 경우가 많으니, 정확한 금액은 취급 금융기관에 문의하세요.</p>
+        </div>
+        <div class="guide-item">
+          <h3>손익분기 개월과 판정</h3>
+          <p>매달 아끼는 이자를 누적해 갈아타기 비용을 처음 넘어서는 달을 손익분기로 봅니다.<br>
+          비용을 빼고도 이익이 남고 손익분기가 남은 기간의 <b>1/3 이내</b>면 <b>갈아타기 유리</b>, 이익은 있지만 그보다 늦으면 <b>애매함</b>, 남은 기간 안에 비용을 회수하지 못하면 <b>유지 유리</b>로 판정합니다.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">이 계산기는 참고용 추정치이며 금융상품의 권유나 투자 자문이 아닙니다. 변동금리, 추가 입출금, 기간 변경, 세금과 수수료의 실제 부과 방식은 반영하지 않았습니다. 대출을 실행하기 전에 실제 금리·중도상환수수료·부대비용을 금융기관 약정과 현재 시점 기준으로 꼭 확인하세요.</p>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="related-title">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 id="related-title">함께 보면 좋은 자료</h2>
+      </div>
+      <p class="section-sub">계산기로 아낀 돈을 굴리거나 대출을 꾸준히 관리하는 데 도움이 되는 유료 자료입니다. 아래는 광고 링크에 해당합니다.</p>
+
+      <div class="related-grid">
+        <a class="related-card" href="https://bookk.co.kr/bookStore/6b28c5ee80be3cb84fb4aaf5" target="_blank" rel="noopener sponsored">
+          <div class="related-top">
+            <span class="related-platform">부크크 전자책</span>
+            <span class="related-kind">유료 자료</span>
+          </div>
+          <h3>예금 · ISA · 특판 금리, 제대로 고르는 법</h3>
+          <p>갈아타기로 줄인 이자를 다시 불리기 전에, 예금·ISA·특판 상품의 금리와 조건을 비교하는 기준을 정리한 전자책입니다.</p>
+          <span class="related-go">부크크에서 보기 ↗</span>
+        </a>
+
+        <a class="related-card" href="https://kmong.com/gig/921346" target="_blank" rel="noopener sponsored">
+          <div class="related-top">
+            <span class="related-platform">크몽</span>
+            <span class="related-kind">유료 자료</span>
+          </div>
+          <h3>대출 이자 가계부 엑셀</h3>
+          <p>여러 대출의 잔액·금리·상환 일정과 매달 나가는 이자를 한 장에서 관리하는 엑셀 템플릿입니다.</p>
+          <span class="related-go">크몽에서 보기 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="foot-brand">대출 갈아타기 계산기</p>
+    <p>만든 사람 · 차호윤 (금융권 재직 · 고려대 법무대학원 금융법학과 석사과정)</p>
+    <p>© 2026 · 입력값은 브라우저 안에서만 계산되며 어디에도 저장·전송되지 않습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

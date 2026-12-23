@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carghdbs-ui.github.io/loan-refinance-calc/sitemap.xml
